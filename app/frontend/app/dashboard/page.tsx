@@ -886,9 +886,14 @@ export default function DashboardPage() {
               Career<span className="gradient-text">Copilot</span>
             </span>
           </Link>
-          <Link href="/analyze" className="btn-secondary" style={{ padding: "9px 18px", fontSize: "0.82rem", textDecoration: "none" }}>
-            New analysis
-          </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <Link href="/ats" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.85rem", fontWeight: 500 }}>ATS Checker</Link>
+            <Link href="/linkedin" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.85rem", fontWeight: 500 }}>LinkedIn</Link>
+            <Link href="/salary" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.85rem", fontWeight: 500 }}>Salary</Link>
+            <Link href="/analyze" className="btn-secondary" style={{ padding: "8px 16px", fontSize: "0.8rem", textDecoration: "none" }}>
+              New analysis
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -982,7 +987,12 @@ export default function DashboardPage() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
               <ListCard title="Resume highlights" items={result.parsed_experience.slice(0, 6)} empty="No strong bullet points were extracted." />
               <div className="glass-card" style={{ padding: 22 }}>
-                <SectionTitle title="ATS breakdown" subtitle="How the parser sees your resume structure" />
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
+                  <SectionTitle title="ATS breakdown" subtitle="How the parser sees your resume structure" />
+                  <Link href="/ats" className="btn-secondary" style={{ padding: "6px 12px", fontSize: "0.75rem", textDecoration: "none", borderRadius: 8 }}>
+                    Full Checker →
+                  </Link>
+                </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 12 }}>
                   <StatCard label="Sections" value={`${result.ats_score?.section_score || 0}%`} tone="indigo" />
                   <StatCard label="Keywords" value={`${result.ats_score?.keyword_score || 0}%`} tone="green" />

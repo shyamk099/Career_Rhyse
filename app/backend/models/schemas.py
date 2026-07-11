@@ -80,11 +80,68 @@ class DownloadResume(BaseModel):
     additional_sections: List[ResumeSection] = Field(default_factory=list)
 
 
+# ---------------------------------------------------------------------------
+# ATS v2 — Optimization Signal Layer models
+# ---------------------------------------------------------------------------
+
+class OptimizationSignal(BaseModel):
+    """A single typed instruction produced by the Optimization Signal Layer."""
+    type: str  # REPHRASE | GAP_FLAG | STRENGTHEN_BULLET | TITLE_ALIGNMENT | STRUCTURAL_FIX | SUMMARY_ENRICHMENT
+    target_keyword: Optional[str] = None
+    bullet_id: Optional[int] = None
+    original: Optional[str] = None
+    instruction: str
+    evidence_bullet_id: Optional[int] = None
+    confidence: Optional[str] = None   # "high" | "medium" | "n/a"
+    missing_elements: Optional[List[str]] = Field(default_factory=list)
+    issue: Optional[str] = None        # used for STRUCTURAL_FIX
+
+
+class TruthViolation(BaseModel):
+    """A single blocking violation found by the Truth Validation Gate."""
+    claim: str
+    issue: str
+    severity: str = "BLOCKING"
+
+
+class TruthValidationResult(BaseModel):
+    status: str = "APPROVED"  # "APPROVED" | "REJECTED"
+    violations: List[TruthViolation] = Field(default_factory=list)
+
+
+class BulletDiff(BaseModel):
+    """Before/after record for a single changed bullet."""
+    before: str
+    after: str
+    reason: str
+
+
+class DiffReport(BaseModel):
+    """Explainability report comparing original vs rewritten resume."""
+    bullets_changed: List[BulletDiff] = Field(default_factory=list)
+    keywords_added: List[str] = Field(default_factory=list)
+    keywords_flagged_not_added: List[str] = Field(default_factory=list)
+    structural_fixes_applied: List[str] = Field(default_factory=list)
+    score_before: float = 0.0
+    score_after: float = 0.0
+    score_delta: float = 0.0
+
+
+# ---------------------------------------------------------------------------
+# Updated OptimizeResponse — carries v2 contract in addition to v1 fields
+# ---------------------------------------------------------------------------
+
 class OptimizeResponse(BaseModel):
     optimized_resume: str
     key_changes: List[str] = Field(default_factory=list)
     ats_score_estimate: int
     download_resume: DownloadResume
+    # v2 additions (optional so existing callers without these fields still work)
+    score_version: str = "v2.0"
+    optimization_signals: List[OptimizationSignal] = Field(default_factory=list)
+    diff_report: Optional[DiffReport] = None
+    truth_validation: Optional[TruthValidationResult] = None
+    iterations_used: int = 1
 
 
 class InterviewRequest(BaseModel):

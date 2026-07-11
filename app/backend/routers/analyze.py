@@ -85,7 +85,7 @@ async def analyze_profile(
     ]
 
     # 6. ATS Emulation
-    ats_result = emulate_ats_score(resume_raw, jd_skills)
+    ats_result = emulate_ats_score(resume_text=resume_raw, jd_skills=jd_skills, jd_text=jd_text)
 
     # 7. Blind Spot Detection
     blind_spots = detect_blind_spots(resume_raw, jd_text, jd_skills)

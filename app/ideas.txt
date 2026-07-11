@@ -1,0 +1,37 @@
+New flow
+
+Resume
++
+JD
+
+↓
+
+Document Parser
+
+↓
+
+Knowledge Extraction
+
+↓
+
+Resume Intelligence Engine
+
+↓
+
+Optimization Engine
+
+↓
+
+Resume Generator
+
+↓
+
+ATS Validation
+
+↓
+
+Recruiter Validation
+
+↓
+
+Final Resume

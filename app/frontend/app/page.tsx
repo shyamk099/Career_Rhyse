@@ -32,7 +32,7 @@ const FEATURES = [
     desc: "Simulate how ATS systems score your resume, then pinpoint exactly what's missing with learning paths.",
     color: "var(--accent-violet)",
     glow: "rgba(139,92,246,0.12)",
-    link: "/analyze",
+    link: "/ats",
   },
   {
     icon: "✍️",
@@ -176,6 +176,11 @@ export default function LandingPage() {
             <span style={{ fontFamily: "var(--font-space)", fontWeight: 700, fontSize: "1.1rem", color: "var(--text-primary)" }}>
               Career<span className="gradient-text">Copilot</span>
             </span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            <Link href="/ats" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.9rem", fontWeight: 500 }}>ATS Checker</Link>
+            <Link href="/linkedin" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.9rem", fontWeight: 500 }}>LinkedIn</Link>
+            <Link href="/salary" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.9rem", fontWeight: 500 }}>Salary</Link>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <Link href="/analyze">

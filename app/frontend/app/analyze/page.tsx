@@ -265,9 +265,12 @@ export default function AnalyzePage() {
               Career<span className="gradient-text">Copilot</span>
             </span>
           </Link>
-          <Link href="/" className="btn-secondary" style={{ padding: "10px 16px", fontSize: "0.84rem", textDecoration: "none" }}>
-            Home
-          </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <Link href="/ats" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.88rem", fontWeight: 500 }}>ATS Checker</Link>
+            <Link href="/linkedin" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.88rem", fontWeight: 500 }}>LinkedIn</Link>
+            <Link href="/salary" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "0.88rem", fontWeight: 500 }}>Salary</Link>
+            <Link href="/" className="btn-secondary" style={{ padding: "8px 14px", fontSize: "0.82rem", textDecoration: "none" }}>Home</Link>
+          </div>
         </div>
       </nav>
 
