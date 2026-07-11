@@ -357,8 +357,8 @@ export default function ATSScorePage() {
                     <h4 style={{ color: "var(--accent-green)", fontSize: "0.9rem", marginBottom: 10, fontWeight: 700 }}>✓ MATCHED KEYWORDS</h4>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       {result.ats_compatibility.keyword_alignment.keywords_found.length > 0 ? (
-                        result.ats_compatibility.keyword_alignment.keywords_found.map((k) => (
-                          <span key={k} className="chip chip-green" style={{ fontSize: "0.75rem" }}>{k}</span>
+                        result.ats_compatibility.keyword_alignment.keywords_found.map((k, index) => (
+                          <span key={`${k}-${index}`} className="chip chip-green" style={{ fontSize: "0.75rem" }}>{k}</span>
                         ))
                       ) : (
                         <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>No matching keywords detected.</span>
@@ -369,8 +369,8 @@ export default function ATSScorePage() {
                     <h4 style={{ color: "var(--accent-rose)", fontSize: "0.9rem", marginBottom: 10, fontWeight: 700 }}>✗ MISSING KEYWORDS (Prioritize Adding)</h4>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       {result.ats_compatibility.keyword_alignment.keywords_missing.length > 0 ? (
-                        result.ats_compatibility.keyword_alignment.keywords_missing.map((k) => (
-                          <span key={k} className="chip chip-rose" style={{ fontSize: "0.75rem" }}>{k}</span>
+                        result.ats_compatibility.keyword_alignment.keywords_missing.map((k, index) => (
+                          <span key={`${k}-${index}`} className="chip chip-rose" style={{ fontSize: "0.75rem" }}>{k}</span>
                         ))
                       ) : (
                         <span style={{ color: "var(--accent-green)", fontSize: "0.85rem" }}>Perfect keyword alignment!</span>

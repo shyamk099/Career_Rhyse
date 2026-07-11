@@ -951,8 +951,8 @@ export default function DashboardPage() {
               <div className="glass-card" style={{ padding: 24 }}>
                 <SectionTitle title="Role alignment" subtitle="Signals already working in your favor" />
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
-                  {result.matched_skills.map((skill) => (
-                    <span key={skill} className="chip chip-green">{skill}</span>
+                  {result.matched_skills.map((skill, index) => (
+                    <span key={`${skill}-${index}`} className="chip chip-green">{skill}</span>
                   ))}
                 </div>
                 <ListCard title="Quick wins" items={result.quick_wins || []} empty="No quick wins were generated for this run." />

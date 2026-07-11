@@ -131,17 +131,41 @@ class DiffReport(BaseModel):
 # Updated OptimizeResponse — carries v2 contract in addition to v1 fields
 # ---------------------------------------------------------------------------
 
+class RemediationPhases(BaseModel):
+    phase_1_fundamentals: str
+    phase_2_hands_on: str
+    phase_3_capstone: str
+    phase_4_evidence: str
+
+
+class RemediationCapstone(BaseModel):
+    description: str
+    reused_pattern_from: str
+    deliverable: str
+
+
+class RemediationPlan(BaseModel):
+    skill: str
+    priority_weight: float
+    transfer_basis: List[str] = Field(default_factory=list)
+    phases: RemediationPhases
+    capstone_project: RemediationCapstone
+    draft_resume_bullet_after_completion: str
+
+
 class OptimizeResponse(BaseModel):
     optimized_resume: str
     key_changes: List[str] = Field(default_factory=list)
     ats_score_estimate: int
     download_resume: DownloadResume
-    # v2 additions (optional so existing callers without these fields still work)
+    # v2 additions
     score_version: str = "v2.0"
     optimization_signals: List[OptimizationSignal] = Field(default_factory=list)
     diff_report: Optional[DiffReport] = None
     truth_validation: Optional[TruthValidationResult] = None
     iterations_used: int = 1
+    remediation_plans: List[RemediationPlan] = Field(default_factory=list)
+
 
 
 class InterviewRequest(BaseModel):
