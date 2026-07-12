@@ -53,23 +53,23 @@ def run_dry_run():
     # 1. Semantic Matcher
     print("\n[Step 1] Semantic Matcher checking families...")
     matcher = SemanticMatcher()
-    equivs = matcher.find_equivalent_tools("Snowflake")
-    print(f"  -> Equivalents for Snowflake: {[r.source_keyword for r in equivs]}")
+    result = matcher.match("Snowflake", ["BigQuery", "SQL", "Spark"])
+    print(f"  -> Match Snowflake: {result.supported} (best: {result.best_match})")
 
     # 2. Keyword Intelligence
     print("\n[Step 2] Keyword Intelligence analyzing density...")
     ki = KeywordIntelligence(resume_text, job_description)
-    metrics = ki.analyze_keywords(["Snowflake", "Spark", "Java"])
-    print(f"  -> Snowflake density: {metrics['Snowflake'].density}%")
+    report = ki.analyze(["Snowflake", "Spark", "Java"])
+    print(f"  -> Coverage score: {report.coverage_score}%")
 
     # 3. Evidence Engine
     print("\n[Step 3] Evidence Engine scanning original text...")
     ee = EvidenceEngine(
-        resume_bullets=["Built enterprise data warehouses using Google BigQuery", "Wrote ETL pipelines in PySpark"],
-        semantic_matcher=matcher
+        resume_sections={"experience": ["Built enterprise data warehouses using Google BigQuery", "Wrote ETL pipelines in PySpark"]},
+        ontology={"snowflake": ["bigquery", "redshift"]}
     )
-    evidence = ee.harvest_evidence("Snowflake")
-    print(f"  -> Evidence found: {evidence.has_evidence} (items: {len(evidence.evidence_items)})")
+    evidence = ee.evaluate("Snowflake")
+    print(f"  -> Evidence found: {evidence.supported} (confidence: {evidence.confidence})")
 
     # 4. Section Ranker
     print("\n[Step 4] Section Ranker evaluating gains...")
@@ -85,9 +85,9 @@ def run_dry_run():
 
     # 6. Optimization Planner
     print("\n[Step 6] Optimization Planner building blueprint...")
-    planner = OptimizationPlanner(ranker, ce, ki)
-    plan = planner.generate_plan(mock_signals, ["Built enterprise data warehouses using Google BigQuery"])
-    print(f"  -> Expected overall score post-plan: {plan.overall_potential_score}")
+    planner = OptimizationPlanner(current_score=72.0)
+    plan = planner.build_plan(mock_signals)
+    print(f"  -> Expected overall score post-plan: {plan.expected_final_score}")
 
     # 7. Prompt Validation
     print("\n[Step 7] Prompt Validator scanning conflicts...")
@@ -97,8 +97,8 @@ def run_dry_run():
     # 8. Feedback Engine
     print("\n[Step 8] Feedback Engine processing raw score...")
     fe = AtsFeedbackEngine()
-    report = fe.analyze_score_output(mock_score_data)
-    print(f"  -> Actionable gaps: {len(report.gaps)}")
+    rep = fe.analyze_score_output(mock_score_data)
+    print(f"  -> Actionable gaps: {len(rep.gaps)}")
 
     # 9. Memory Tracking
     print("\n[Step 9] Optimization Memory recording iteration...")

@@ -18,8 +18,8 @@ class ConfidenceEngine:
         self.evidence_engine = evidence_engine
 
     def assess_confidence(self, target_keyword: str) -> SignalConfidence:
-        match = self.evidence_engine.harvest_evidence(target_keyword)
-        if not match.has_evidence:
+        match = self.evidence_engine.evaluate(target_keyword)
+        if not match.supported:
             return SignalConfidence(
                 target_keyword=target_keyword,
                 confidence_score=0.0,
@@ -28,14 +28,14 @@ class ConfidenceEngine:
                 is_safe_to_rewrite=False
             )
             
-        best_score = max(item.transferability_score for item in match.evidence_items)
-        method = "DIRECT" if best_score == 1.0 else "SEMANTIC_EQUIVALENT"
-        label = "HIGH" if best_score == 1.0 else "MEDIUM"
+        best_score = match.confidence
+        method = "DIRECT" if best_score >= 0.9 else "SEMANTIC_EQUIVALENT"
+        label = "HIGH" if best_score >= 0.9 else "MEDIUM"
         
         return SignalConfidence(
             target_keyword=target_keyword,
             confidence_score=best_score,
             confidence_label=label,
             verification_method=method,
-            is_safe_to_rewrite=best_score >= 0.5
+            is_safe_to_rewrite=best_score >= 0.7
         )
