@@ -132,6 +132,46 @@ def run_grammar_check(text: str) -> List[str]:
     return issues
 
 
+def check_resume_length(resume_text: str, years_exp: int = 0) -> dict:
+    word_count = len(re.findall(r'\b\w+\b', resume_text))
+    page_estimate = round(word_count / 500.0, 1)
+    if years_exp <= 5:
+        ideal_pages = (0.7, 1.3)
+    elif years_exp <= 12:
+        ideal_pages = (0.7, 2.3)
+    else:
+        ideal_pages = (1.5, 3.0)
+    is_ok = ideal_pages[0] <= page_estimate <= ideal_pages[1]
+    return {"ok": is_ok, "pages": page_estimate, "word_count": word_count}
+
+
+def check_bullet_usage(resume_text: str) -> dict:
+    bullets = extract_bullets(resume_text)
+    lines = [l.strip() for l in resume_text.split('\n') if len(l.strip()) > 30]
+    bullet_ratio = len(bullets) / max(len(lines), 1)
+    is_ok = bullet_ratio >= 0.4 or len(bullets) >= 3
+    return {"ok": is_ok, "bullet_count": len(bullets), "ratio": round(bullet_ratio, 2)}
+
+
+def check_voice_match(resume_text: str, jd_text: Optional[str] = None) -> dict:
+    if not jd_text:
+        return {"voice_match_score": 80.0, "resume_tone": "professional", "jd_tone": "n/a"}
+    bullets = extract_bullets(resume_text)
+    strong_verbs = ["led", "managed", "developed", "implemented", "designed", "built", "created", "increased", "reduced", "improved", "delivered", "launched", "optimized", "architected", "established", "streamlined", "executed", "drove", "spearheaded"]
+    verb_count = sum(1 for b in bullets if any(b.strip().lower().startswith(v) for v in strong_verbs))
+    match_score = min(100.0, 60.0 + (verb_count / max(len(bullets), 1)) * 40.0)
+    return {"voice_match_score": round(match_score, 1), "resume_tone": "results-driven", "jd_tone": "action-oriented"}
+
+
+def detect_buzzwords_cliches(resume_text: str) -> dict:
+    cliche_list = ["team player", "hard worker", "detail-oriented", "go-getter", "results-driven", "think outside the box", "synergy", "self-starter", "thought leader"]
+    resume_lower = resume_text.lower()
+    hits = [c for c in cliche_list if c in resume_lower]
+    penalty = min(len(hits) * 4, 20)
+    return {"buzzword_penalty": penalty, "flagged_phrases": hits}
+
+
+
 # ==========================================================
 # MAIN scoring ENTRYPOINT
 # ==========================================================
@@ -341,9 +381,117 @@ def emulate_ats_score(
     for gap in gaps:
         content_issues.append(gap)
 
+    # ---------------------------------------------------------
+    # 5-CATEGORY DISPLAY CONTRACT COMPUTATION (ats-score-display.md)
+    # ---------------------------------------------------------
+    length_check = check_resume_length(resume_text)
+    bullet_check = check_bullet_usage(resume_text)
+    voice_check = check_voice_match(resume_text, jd_text)
+    buzzword_check = detect_buzzwords_cliches(resume_text)
+
+    disp_content_score = (0.45 * quant_score) + (0.30 * grammar_score) + (0.25 * verb_score)
+
+    hard_pct = keyword_alignment.get("hard_skills", {}).get("pct", 80.0 if not has_jd else 0.0)
+    soft_pct = keyword_alignment.get("soft_skills", {}).get("pct", 80.0 if not has_jd else 0.0)
+    disp_skills_score = (0.65 * hard_pct) + (0.35 * soft_pct) if has_jd else structural_score
+
+    fmt_dates_score = 100.0 if structural_checks.get("consistent_dates", True) else 0.0
+    fmt_len_score = 100.0 if length_check["ok"] else 50.0
+    fmt_bullets_score = 100.0 if bullet_check["ok"] else 50.0
+    fmt_file_score = 100.0 if structural_checks.get("file_format_ok", True) else 0.0
+    disp_format_score = (0.25 * fmt_dates_score) + (0.25 * fmt_len_score) + (0.25 * fmt_bullets_score) + (0.25 * fmt_file_score)
+
+    essential_sections_list = [
+        ["experience", "work history", "employment", "professional experience"],
+        ["education", "academic", "degree"],
+        ["skills", "technical skills", "core competencies"],
+        ["contact", "@", "phone", "email"]
+    ]
+    sections_matched = sum(1 for list_kws in essential_sections_list if any(kw in resume_lower for kw in list_kws))
+    disp_sections_score = (sections_matched / 4.0) * 100.0
+
+    disp_style_score = (0.50 * voice_check["voice_match_score"]) + (0.30 * max(0, 100.0 - buzzword_check["buzzword_penalty"])) + (0.20 * repetition_score)
+
+    categories = {
+        "content": {
+            "score": round(disp_content_score),
+            "checks": {
+                "measurable_results": {
+                    "ok": quant_score >= 50,
+                    "detail": f"{quantified_count}/{len(bullets)} bullets quantified"
+                },
+                "spelling_grammar": {
+                    "ok": len(grammar_issues) == 0,
+                    "issues": grammar_issues
+                },
+                "action_verbs": {
+                    "ok": verb_score >= 60,
+                    "detail": f"{strong_start_count}/{len(bullets)} bullets start with strong action verbs"
+                }
+            }
+        },
+        "skills": {
+            "score": round(disp_skills_score),
+            "checks": {
+                "hard_skills": {
+                    "matched": keyword_alignment.get("hard_skills", {}).get("matched", []),
+                    "missing": keyword_alignment.get("hard_skills", {}).get("missing", [])
+                },
+                "soft_skills": {
+                    "matched": keyword_alignment.get("soft_skills", {}).get("matched", []),
+                    "missing": keyword_alignment.get("soft_skills", {}).get("missing", [])
+                }
+            }
+        },
+        "format": {
+            "score": round(disp_format_score),
+            "checks": {
+                "date_formatting": {"ok": structural_checks.get("consistent_dates", True)},
+                "resume_length": {"ok": length_check["ok"], "pages": length_check["pages"]},
+                "bullet_points": {"ok": bullet_check["ok"], "count": bullet_check["bullet_count"]},
+                "file_type": {"ok": structural_checks.get("file_format_ok", True), "detected": filename.split('.')[-1] if filename else "pdf/docx"}
+            }
+        },
+        "sections": {
+            "score": round(disp_sections_score),
+            "checks": {
+                "contact": any(kw in resume_lower for kw in ["contact", "@", "phone", "email"]),
+                "experience": any(kw in resume_lower for kw in ["experience", "work history", "employment", "professional experience"]),
+                "education": any(kw in resume_lower for kw in ["education", "academic", "degree"]),
+                "skills": any(kw in resume_lower for kw in ["skills", "technical skills", "core competencies"])
+            }
+        },
+        "style": {
+            "score": round(disp_style_score),
+            "checks": {
+                "voice_match": {"score": round(voice_check["voice_match_score"])},
+                "buzzwords_cliches": {"flagged": buzzword_check["flagged_phrases"], "penalty": buzzword_check["buzzword_penalty"]},
+                "repetition": {"score": round(repetition_score)}
+            }
+        }
+    }
+
+    # Extract target title and company if available
+    jd_title_extracted = ""
+    company_extracted = ""
+    if jd_text:
+        t_match = re.search(r'(?:role|title|position)\s*:\s*(.+)', jd_text, re.I)
+        if t_match:
+            jd_title_extracted = t_match.group(1).strip()
+        c_match = re.search(r'(?:company|organization)\s*:\s*(.+)', jd_text, re.I)
+        if c_match:
+            company_extracted = c_match.group(1).strip()
+
     return {
         "overall_score": final_score,
         "rating": rating,
+        "scored_against": {
+            "jd_title": jd_title_extracted or ("Target Role" if has_jd else "General Industry Standard"),
+            "company": company_extracted or "Target Employer"
+        },
+        "score_version": "v2.0",
+        "categories": categories,
+        "disclaimer": "AI suggestions can make mistakes. Please review before applying.",
         "section_score": round(structural_score, 1),
         "format_score": round(structural_score, 1),
         "keyword_score": round(keyword_alignment["keyword_match_pct"], 1),

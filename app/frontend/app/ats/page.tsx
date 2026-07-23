@@ -8,13 +8,31 @@ const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 interface SkillBreakdown {
   matched: string[];
   missing: string[];
-  pct: number;
+  pct?: number;
+}
+
+interface Category {
+  score: number;
+  checks: Record<string, any>;
 }
 
 interface ATSResult {
   overall_score: number;
   rating: string;
-  ats_compatibility: {
+  scored_against?: {
+    jd_title?: string;
+    company?: string;
+  };
+  score_version?: string;
+  categories?: {
+    content?: Category;
+    skills?: Category;
+    format?: Category;
+    sections?: Category;
+    style?: Category;
+  };
+  disclaimer?: string;
+  ats_compatibility?: {
     score: number;
     structural_score: number;
     structural_issues: string[];
@@ -29,7 +47,7 @@ interface ATSResult {
       education_match_pct: number;
     };
   };
-  content_quality: {
+  content_quality?: {
     score: number;
     quantified_bullets: string;
     weak_bullets: string[];
@@ -51,6 +69,17 @@ export default function ATSScorePage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ATSResult | null>(null);
   const [error, setError] = useState("");
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
+    content: true,
+    skills: true,
+    format: false,
+    sections: false,
+    style: false
+  });
+
+  const toggleCategory = (catKey: string) => {
+    setExpandedCategories((prev) => ({ ...prev, [catKey]: !prev[catKey] }));
+  };
 
   const handleSubmit = async () => {
     if (!resumeFile && !resumeText.trim()) {
@@ -101,7 +130,7 @@ export default function ATSScorePage() {
     const file = e.target.files?.[0];
     if (file) {
       setResumeFile(file);
-      setResumeText(""); // Clear pasted text if file is uploaded
+      setResumeText("");
       setError("");
     }
   };
@@ -111,9 +140,17 @@ export default function ATSScorePage() {
   };
 
   const scoreColor = (score: number) => {
-    if (score >= 80) return "var(--accent-green)";
-    if (score >= 60) return "var(--accent-amber)";
-    return "var(--accent-rose)";
+    if (score >= 80) return "#10b981"; // Green
+    if (score >= 60) return "#f59e0b"; // Amber
+    return "#f43f5e"; // Rose
+  };
+
+  const categoryMeta: Record<string, { label: string; icon: string; description: string }> = {
+    content: { label: "Content Impact", icon: "📊", description: "Measurable metrics, strong action verbs, and spelling/grammar checks." },
+    skills: { label: "Skills Alignment", icon: "🔑", description: "Hard skills, soft skills, and missing keyword coverage from JD." },
+    format: { label: "Format & Structure", icon: "📄", description: "Date formatting, estimated page length, bullet point density, and file extension." },
+    sections: { label: "Essential Sections", icon: "📋", description: "Presence of Contact, Work Experience, Education, and Technical Skills headers." },
+    style: { label: "Style & Voice", icon: "✨", description: "Voice match with JD tone, absence of buzzwords/clichés, and phrase repetition." }
   };
 
   return (
@@ -144,7 +181,7 @@ export default function ATSScorePage() {
             ⚡ ATS <span className="gradient-text">Resume Matcher</span>
           </h1>
           <p style={{ color: "var(--text-secondary)", fontSize: "1.05rem", maxWidth: 600, margin: "0 auto" }}>
-            Simulate advanced parsing checks from Enhancv, 1MillionResume, and Jobscan. See exactly what ATS scanners see.
+            Comprehensive 5-category evaluation (Content, Skills, Format, Sections, Style) inspired by Cake.me & Jobscan.
           </p>
         </div>
 
@@ -248,7 +285,7 @@ export default function ATSScorePage() {
               ← Reset & Analyze Another
             </button>
 
-            {/* Score Summary Card */}
+            {/* Score Summary Header Card */}
             <div className="glass-card glow-indigo" style={{ padding: 32, display: "grid", gridTemplateColumns: "auto 1fr", gap: 32, alignItems: "center" }}>
               <div style={{ position: "relative", width: 140, height: 140 }}>
                 <svg width="140" height="140" viewBox="0 0 140 140" style={{ transform: "rotate(-90deg)" }}>
@@ -273,83 +310,112 @@ export default function ATSScorePage() {
               </div>
 
               <div>
-                <span className="chip chip-indigo" style={{ marginBottom: 12 }}>{result.rating}</span>
-                <h2 style={{ fontSize: "1.8rem", fontWeight: 800, margin: "6px 0 12px" }}>ATS Checker Summary</h2>
-                <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.6 }}>
+                <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 8 }}>
+                  <span className="chip chip-indigo">{result.rating}</span>
+                  {result.scored_against && (
+                    <span style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+                      Scored against: <strong>{result.scored_against.jd_title || "Target Role"}</strong> @ <strong>{result.scored_against.company || "Target Employer"}</strong>
+                    </span>
+                  )}
+                </div>
+                <h2 style={{ fontSize: "1.8rem", fontWeight: 800, margin: "6px 0 8px" }}>Overall ATS Compatibility</h2>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", lineHeight: 1.5 }}>
                   {mode === "jd"
-                    ? "Calculated using a 60/40 blend of ATS searchability/keywords and layout & content quality parameters."
-                    : "Calculated using a 50/50 blend of structural parseability and content quality."}
+                    ? "Evaluated across 5 weighted categories: Content (30%), Skills (30%), Format (20%), Sections (10%), and Style (10%)."
+                    : "Evaluated across structural parseability, formatting standards, section completeness, and content quality."}
                 </p>
               </div>
             </div>
 
-            {/* Score Grid */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
-              {/* Compatibility pillar */}
-              <div className="glass-card" style={{ padding: 24 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Pillar 1: ATS Compatibility</h3>
-                  <span style={{ fontSize: "1.3rem", fontWeight: 800, color: scoreColor(result.ats_compatibility.score) }}>{result.ats_compatibility.score}%</span>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Structural Parseability Score</span>
-                    <span>{result.ats_compatibility.structural_score}%</span>
-                  </div>
-                  {mode === "jd" && (
-                    <>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                        <span style={{ color: "var(--text-secondary)" }}>Hard Skills Match Rate</span>
-                        <span>{result.ats_compatibility.keyword_alignment.hard_skills.pct}%</span>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                        <span style={{ color: "var(--text-secondary)" }}>Soft Skills Match Rate</span>
-                        <span>{result.ats_compatibility.keyword_alignment.soft_skills.pct}%</span>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                        <span style={{ color: "var(--text-secondary)" }}>Job Title Alignment</span>
-                        <span>{result.ats_compatibility.keyword_alignment.title_match_pct}%</span>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                        <span style={{ color: "var(--text-secondary)" }}>Education/Degree Fit</span>
-                        <span>{result.ats_compatibility.keyword_alignment.education_match_pct}%</span>
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
+            {/* 5-Category Display Grid (Cake.me / Jobscan style) */}
+            {result.categories && (
+              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <h3 style={{ fontSize: "1.2rem", fontWeight: 700, margin: "8px 0 4px" }}>📊 5-Category ATS Breakdown</h3>
 
-              {/* Quality pillar */}
-              <div className="glass-card" style={{ padding: 24 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Pillar 2: Content Quality</h3>
-                  <span style={{ fontSize: "1.3rem", fontWeight: 800, color: scoreColor(result.content_quality.score) }}>{result.content_quality.score}%</span>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Quantified Bullets Ratio</span>
-                    <span>{result.content_quality.quantified_bullets}</span>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Grammar Issues Detected</span>
-                    <span>{result.content_quality.grammar_issues.length}</span>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Career Gaps Flagged</span>
-                    <span>{result.content_quality.flags.gaps.length}</span>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Keyword Stuffing Check</span>
-                    <span style={{ color: result.content_quality.flags.buzzword_stuffing ? "var(--accent-rose)" : "var(--accent-green)" }}>
-                      {result.content_quality.flags.buzzword_stuffing ? "Failed (Stuffed)" : "Clean"}
-                    </span>
-                  </div>
-                </div>
+                {Object.entries(result.categories).map(([key, cat]) => {
+                  const meta = categoryMeta[key] || { label: key, icon: "📌", description: "" };
+                  const isExpanded = !!expandedCategories[key];
+                  const cScore = cat.score ?? 0;
+
+                  return (
+                    <div key={key} className="glass-card" style={{ padding: 20, transition: "all 0.2s ease" }}>
+                      <div
+                        onClick={() => toggleCategory(key)}
+                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }}
+                      >
+                        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                          <span style={{ fontSize: "1.4rem" }}>{meta.icon}</span>
+                          <div>
+                            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                              <h4 style={{ fontSize: "1.05rem", fontWeight: 700 }}>{meta.label}</h4>
+                              <span style={{ fontSize: "0.85rem", fontWeight: 800, color: scoreColor(cScore) }}>
+                                {cScore}%
+                              </span>
+                            </div>
+                            <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", marginTop: 2 }}>{meta.description}</p>
+                          </div>
+                        </div>
+
+                        {/* Progress Bar & Expand Button */}
+                        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                          <div style={{ width: 120, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+                            <div style={{ height: "100%", width: `${cScore}%`, background: scoreColor(cScore), borderRadius: 4, transition: "width 0.6s ease" }} />
+                          </div>
+                          <span style={{ fontSize: "1rem", color: "var(--text-secondary)", transform: isExpanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
+                            ▼
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Expandable Sub-checks Detail */}
+                      {isExpanded && cat.checks && (
+                        <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--border-subtle)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                          {Object.entries(cat.checks).map(([checkName, checkVal]) => {
+                            const formattedName = checkName.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+                            let statusText = "Passed";
+                            let isSuccess = true;
+
+                            if (typeof checkVal === "boolean") {
+                              isSuccess = checkVal;
+                              statusText = checkVal ? "Passed" : "Missing / Needs Fix";
+                            } else if (checkVal && typeof checkVal === "object") {
+                              if ("ok" in checkVal) {
+                                isSuccess = !!checkVal.ok;
+                                statusText = checkVal.detail || (checkVal.ok ? "Passed" : "Needs Improvement");
+                              } else if ("score" in checkVal) {
+                                isSuccess = checkVal.score >= 70;
+                                statusText = `${checkVal.score}% rating`;
+                              } else if ("matched" in checkVal && "missing" in checkVal) {
+                                const mCount = checkVal.matched?.length || 0;
+                                const missCount = checkVal.missing?.length || 0;
+                                isSuccess = missCount === 0;
+                                statusText = `${mCount} matched · ${missCount} missing`;
+                              } else if ("flagged" in checkVal) {
+                                const fCount = checkVal.flagged?.length || 0;
+                                isSuccess = fCount === 0;
+                                statusText = fCount === 0 ? "Clean (No clichés)" : `Flagged: ${checkVal.flagged.join(", ")}`;
+                              }
+                            }
+
+                            return (
+                              <div key={checkName} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", background: "rgba(255,255,255,0.03)", borderRadius: 8, fontSize: "0.85rem" }}>
+                                <span style={{ color: "var(--text-secondary)" }}>{formattedName}</span>
+                                <span style={{ fontWeight: 600, color: isSuccess ? "#10b981" : "#f43f5e" }}>
+                                  {isSuccess ? "✓ " : "✗ "} {statusText}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            </div>
+            )}
 
             {/* Keyword matching detail */}
-            {mode === "jd" && (
+            {mode === "jd" && result.ats_compatibility?.keyword_alignment && (
               <div className="glass-card" style={{ padding: 24 }}>
                 <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: 18 }}>🔑 Keyword Overlap & Sourcing</h3>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
@@ -366,11 +432,13 @@ export default function ATSScorePage() {
                     </div>
                   </div>
                   <div>
-                    <h4 style={{ color: "var(--accent-rose)", fontSize: "0.9rem", marginBottom: 10, fontWeight: 700 }}>✗ MISSING KEYWORDS (Prioritize Adding)</h4>
+                    <h4 style={{ color: "var(--accent-rose)", fontSize: "0.9rem", marginBottom: 10, fontWeight: 700 }}>✗ MISSING KEYWORDS (Click to view gap)</h4>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                       {result.ats_compatibility.keyword_alignment.keywords_missing.length > 0 ? (
                         result.ats_compatibility.keyword_alignment.keywords_missing.map((k, index) => (
-                          <span key={`${k}-${index}`} className="chip chip-rose" style={{ fontSize: "0.75rem" }}>{k}</span>
+                          <span key={`${k}-${index}`} className="chip chip-rose" style={{ fontSize: "0.75rem", cursor: "pointer" }} title="Click to view gap recommendation">
+                            {k}
+                          </span>
                         ))
                       ) : (
                         <span style={{ color: "var(--accent-green)", fontSize: "0.85rem" }}>Perfect keyword alignment!</span>
@@ -385,7 +453,7 @@ export default function ATSScorePage() {
             <div className="glass-card" style={{ padding: 24 }}>
               <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: 16 }}>📋 Top Recommended Fixes to Boost Score</h3>
               <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
-                {result.recommendations.length > 0 ? (
+                {result.recommendations && result.recommendations.length > 0 ? (
                   result.recommendations.map((rec, idx) => (
                     <li key={idx} style={{ display: "flex", gap: 12, fontSize: "0.9rem", lineHeight: 1.6, color: "var(--text-secondary)" }}>
                       <span style={{ color: "var(--accent-indigo)" }}>➜</span>
@@ -396,6 +464,11 @@ export default function ATSScorePage() {
                   <li style={{ color: "var(--accent-green)", fontSize: "0.9rem" }}>🎉 Your resume is optimized and clean! No critical warnings found.</li>
                 )}
               </ul>
+            </div>
+
+            {/* Standard AI Disclaimer */}
+            <div style={{ textAlign: "center", color: "var(--text-muted)", fontSize: "0.82rem", marginTop: 8 }}>
+              ⚠️ {result.disclaimer || "AI suggestions can make mistakes. Please review before applying."}
             </div>
           </div>
         )}

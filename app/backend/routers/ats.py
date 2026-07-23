@@ -47,6 +47,7 @@ async def ats_score(
         title_m = re.search(r'(?:role|title|position)\s*:\s*(.+)', jd_text, re.I)
         if title_m:
             jd_title = title_m.group(1).strip()
+            result.setdefault("scored_against", {})["jd_title"] = jd_title
 
     signals = generate_optimization_signals(pillar1, pillar2, bullets, jd_title=jd_title)
 
