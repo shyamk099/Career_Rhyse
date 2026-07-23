@@ -1,0 +1,19 @@
+{
+  "AWS": ["aws", "amazon web services"],
+  "Microsoft": ["microsoft", "azure"],
+  "Google": ["google", "gcp", "google cloud"],
+  "Databricks": ["databricks"],
+  "Snowflake": ["snowflake"],
+  "Oracle": ["oracle"],
+  "IBM": ["ibm"],
+  "Cisco": ["cisco"],
+  "Red Hat": ["red hat", "redhat"],
+  "VMware": ["vmware"],
+  "PMI": ["pmi", "project management institute"],
+  "Scrum Alliance": ["scrum alliance"],
+  "CompTIA": ["comptia"],
+  "Coursera": ["coursera"],
+  "Udemy": ["udemy"],
+  "edX": ["edx"],
+  "LinkedIn Learning": ["linkedin learning"]
+}

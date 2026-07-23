@@ -1,0 +1,3 @@
+[
+  "PostgreSQL", "Postgres", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Cassandra", "DynamoDB", "Snowflake", "Oracle", "Microsoft SQL Server", "MS SQL", "SQLite", "Neo4j", "CouchDB"
+]

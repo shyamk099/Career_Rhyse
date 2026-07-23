@@ -1,0 +1,26 @@
+{
+  "coding": {
+    "leetcode": "leetcode\\.com/(?:u/)?([a-zA-Z0-9_-]+)",
+    "hackerrank": "hackerrank\\.com/([a-zA-Z0-9_-]+)",
+    "codechef": "codechef\\.com/users/([a-zA-Z0-9_-]+)",
+    "codeforces": "codeforces\\.com/profile/([a-zA-Z0-9_-]+)",
+    "atcoder": "atcoder\\.jp/users/([a-zA-Z0-9_-]+)",
+    "topcoder": "topcoder\\.com/members/([a-zA-Z0-9_-]+)",
+    "geeksforgeeks": "geeksforgeeks\\.org/user/([a-zA-Z0-9_-]+)",
+    "kaggle": "kaggle\\.com/([a-zA-Z0-9_-]+)",
+    "stackoverflow": "stackoverflow\\.com/users/\\d+/([a-zA-Z0-9_-]+)"
+  },
+  "professional": {
+    "medium": "medium\\.com/@?([a-zA-Z0-9_-]+)",
+    "devto": "dev\\.to/([a-zA-Z0-9_-]+)",
+    "hashnode": "hashnode\\.com/@?([a-zA-Z0-9_-]+)"
+  },
+  "design": {
+    "behance": "behance\\.net/([a-zA-Z0-9_-]+)",
+    "dribbble": "dribbble\\.com/([a-zA-Z0-9_-]+)"
+  },
+  "social": {
+    "twitter": "(?:twitter\\.com|x\\.com)/([a-zA-Z0-9_-]+)",
+    "youtube": "youtube\\.com/(?:c/|@)?([a-zA-Z0-9_-]+)"
+  }
+}

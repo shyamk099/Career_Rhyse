@@ -1,0 +1,958 @@
+{
+  "metadata": {
+    "file_path": "C:\\Users\\shyam\\OneDrive\\Desktop\\Rhyse\\Career_Rhyse\\Career_Rhyse\\test data\\Praneethkumar_Resume.pdf",
+    "file_type": "pdf",
+    "page_count": 1,
+    "processing_time_ms": 2.2
+  },
+  "statistics": {
+    "total_sections": 7,
+    "known_sections": 7,
+    "unknown_sections": 0,
+    "average_confidence": 0.81,
+    "average_heading_score": 0.83,
+    "average_section_size": 9.4,
+    "largest_section": "CERTIFICATIONS"
+  },
+  "validation": {
+    "is_valid": true,
+    "duplicate_sections": [],
+    "duplicate_headings": [],
+    "empty_sections": [],
+    "suspicious_order_warnings": [],
+    "confidence_warnings": [],
+    "orphan_blocks_count": 0,
+    "total_sections": 7
+  },
+  "heading_candidates": [
+    {
+      "block_id": "p1_b3",
+      "page_number": 1,
+      "text": "Skills",
+      "heading_score": 0.85
+    },
+    {
+      "block_id": "p1_b11",
+      "page_number": 1,
+      "text": "Education And Training",
+      "heading_score": 0.7
+    },
+    {
+      "block_id": "p1_b28",
+      "page_number": 1,
+      "text": "Languages",
+      "heading_score": 0.85
+    },
+    {
+      "block_id": "p1_b38",
+      "page_number": 1,
+      "text": "Summary",
+      "heading_score": 0.85
+    },
+    {
+      "block_id": "p1_b40",
+      "page_number": 1,
+      "text": "Experience",
+      "heading_score": 0.85
+    },
+    {
+      "block_id": "p1_b60",
+      "page_number": 1,
+      "text": "Certifications",
+      "heading_score": 0.85
+    }
+  ],
+  "section_candidates": [
+    {
+      "block_id": "p1_b3",
+      "page_number": 1,
+      "canonical_type": "SKILLS",
+      "title": "Skills",
+      "confidence": 0.8
+    },
+    {
+      "block_id": "p1_b11",
+      "page_number": 1,
+      "canonical_type": "EDUCATION",
+      "title": "Education And Training",
+      "confidence": 0.7
+    },
+    {
+      "block_id": "p1_b28",
+      "page_number": 1,
+      "canonical_type": "LANGUAGES",
+      "title": "Languages",
+      "confidence": 0.8
+    },
+    {
+      "block_id": "p1_b38",
+      "page_number": 1,
+      "canonical_type": "SUMMARY",
+      "title": "Summary",
+      "confidence": 0.8
+    },
+    {
+      "block_id": "p1_b40",
+      "page_number": 1,
+      "canonical_type": "EXPERIENCE",
+      "title": "Experience",
+      "confidence": 0.8
+    },
+    {
+      "block_id": "p1_b60",
+      "page_number": 1,
+      "canonical_type": "CERTIFICATIONS",
+      "title": "Certifications",
+      "confidence": 0.8
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "sec_p1_contact_0",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "CONTACT",
+      "title": "Contact Information",
+      "heading_block_id": null,
+      "start_block_id": "p1_b0",
+      "end_block_id": "p1_b2",
+      "block_ids": [
+        "p1_b0",
+        "p1_b1",
+        "p1_b37",
+        "p1_b2"
+      ],
+      "paragraph_ids": [
+        "p1_b0_p0",
+        "p1_b1_p0",
+        "p1_b37_p0",
+        "p1_b2_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.14400100708008,
+        "y0": 59.94126510620117,
+        "x1": 377.0359802246094,
+        "y1": 133.8499755859375,
+        "width": 331.8919792175293,
+        "height": 73.90871047973633,
+        "center_x": 211.08999061584473,
+        "center_y": 96.89562034606934
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 0,
+      "reading_order_end": 3,
+      "confidence": 0.95,
+      "explanation": {
+        "summary": "Header content classified as CONTACT.",
+        "reasons": [
+          "Header Contact Information Detected"
+        ],
+        "matched_rules": [],
+        "failed_rules": [],
+        "confidence_breakdown": {
+          "contact_pattern": 0.95
+        }
+      },
+      "statistics": {
+        "block_count": 4,
+        "paragraph_count": 4,
+        "line_count": 4,
+        "word_count": 7,
+        "character_count": 73,
+        "average_font_size": 16.56,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 0,
+        "end_reading_order": 3
+      },
+      "section_order_metadata": {
+        "section_index": 0,
+        "previous_section": null,
+        "next_section": "SKILLS"
+      },
+      "detection_metadata": {
+        "detected_by": "HeaderPatternInspector",
+        "dictionary_alias": "Contact Information",
+        "canonical_type": "CONTACT",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Header Contact Information Detected"
+      ]
+    },
+    {
+      "section_id": "sec_p1_skills_1",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "SKILLS",
+      "title": "Skills",
+      "heading_block_id": "p1_b3",
+      "start_block_id": "p1_b3",
+      "end_block_id": "p1_b5",
+      "block_ids": [
+        "p1_b3",
+        "p1_b4",
+        "p1_b5"
+      ],
+      "paragraph_ids": [
+        "p1_b3_p0",
+        "p1_b4_p0",
+        "p1_b5_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.14400100708008,
+        "y0": 127.95274353027344,
+        "x1": 78.88799285888672,
+        "y1": 176.0900115966797,
+        "width": 33.74399185180664,
+        "height": 48.13726806640625,
+        "center_x": 62.0159969329834,
+        "center_y": 152.02137756347656
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 4,
+      "reading_order_end": 6,
+      "confidence": 0.8,
+      "explanation": {
+        "summary": "Detected as SKILLS.",
+        "reasons": [
+          "Heading matched section dictionary",
+          "Font size larger than body average",
+          "Heading is Title Case"
+        ],
+        "matched_rules": [
+          "Dictionary Exact Match: 'skills'",
+          "Font Size 13.92 > Avg 10.12",
+          "Title Case",
+          "Standard Left Alignment",
+          "Concise Line Length <= 60 chars"
+        ],
+        "failed_rules": [
+          "Not Bold"
+        ],
+        "confidence_breakdown": {
+          "dictionary": 0.35,
+          "font": 0.15,
+          "font_weight": 0.0,
+          "capitalization": 0.05,
+          "geometry": 0.05,
+          "spacing": 0.05,
+          "reading_order": 0.1,
+          "content_pattern": 0.05
+        }
+      },
+      "statistics": {
+        "block_count": 3,
+        "paragraph_count": 3,
+        "line_count": 3,
+        "word_count": 5,
+        "character_count": 17,
+        "average_font_size": 10.32,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 4,
+        "end_reading_order": 6
+      },
+      "section_order_metadata": {
+        "section_index": 1,
+        "previous_section": "CONTACT",
+        "next_section": "SUMMARY"
+      },
+      "detection_metadata": {
+        "detected_by": "HeadingDictionary",
+        "dictionary_alias": "Skills",
+        "canonical_type": "SKILLS",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Heading matched section dictionary",
+        "Font size larger than body average",
+        "Heading is Title Case"
+      ]
+    },
+    {
+      "section_id": "sec_p1_summary_2",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "SUMMARY",
+      "title": "Summary",
+      "heading_block_id": "p1_b38",
+      "start_block_id": "p1_b38",
+      "end_block_id": "p1_b10",
+      "block_ids": [
+        "p1_b38",
+        "p1_b6",
+        "p1_b64",
+        "p1_b7",
+        "p1_b8",
+        "p1_b9",
+        "p1_b10"
+      ],
+      "paragraph_ids": [
+        "p1_b38_p0",
+        "p1_b6_p0",
+        "p1_b64_p0",
+        "p1_b7_p0",
+        "p1_b8_p0",
+        "p1_b9_p0",
+        "p1_b10_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.624000549316406,
+        "y0": 172.1127166748047,
+        "x1": 280.083984375,
+        "y1": 241.15000915527344,
+        "width": 234.4599838256836,
+        "height": 69.03729248046875,
+        "center_x": 162.8539924621582,
+        "center_y": 206.63136291503906
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 7,
+      "reading_order_end": 13,
+      "confidence": 0.8,
+      "explanation": {
+        "summary": "Detected as SUMMARY.",
+        "reasons": [
+          "Heading matched section dictionary",
+          "Font size larger than body average",
+          "Heading is Title Case"
+        ],
+        "matched_rules": [
+          "Dictionary Exact Match: 'summary'",
+          "Font Size 13.92 > Avg 10.12",
+          "Title Case",
+          "Standard Left Alignment",
+          "Concise Line Length <= 60 chars"
+        ],
+        "failed_rules": [
+          "Not Bold"
+        ],
+        "confidence_breakdown": {
+          "dictionary": 0.35,
+          "font": 0.15,
+          "font_weight": 0.0,
+          "capitalization": 0.05,
+          "geometry": 0.05,
+          "spacing": 0.05,
+          "reading_order": 0.1,
+          "content_pattern": 0.05
+        }
+      },
+      "statistics": {
+        "block_count": 7,
+        "paragraph_count": 7,
+        "line_count": 7,
+        "word_count": 21,
+        "character_count": 104,
+        "average_font_size": 9.71,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 7,
+        "end_reading_order": 13
+      },
+      "section_order_metadata": {
+        "section_index": 2,
+        "previous_section": "SKILLS",
+        "next_section": "EDUCATION"
+      },
+      "detection_metadata": {
+        "detected_by": "HeadingDictionary",
+        "dictionary_alias": "Summary",
+        "canonical_type": "SUMMARY",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Heading matched section dictionary",
+        "Font size larger than body average",
+        "Heading is Title Case"
+      ]
+    },
+    {
+      "section_id": "sec_p1_education_and_t_3",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "EDUCATION",
+      "title": "Education And Training",
+      "heading_block_id": "p1_b11",
+      "start_block_id": "p1_b11",
+      "end_block_id": "p1_b14",
+      "block_ids": [
+        "p1_b11",
+        "p1_b12",
+        "p1_b13",
+        "p1_b19",
+        "p1_b14"
+      ],
+      "paragraph_ids": [
+        "p1_b11_p0",
+        "p1_b12_p0",
+        "p1_b13_p0",
+        "p1_b19_p0",
+        "p1_b14_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_1",
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.14400100708008,
+        "y0": 261.1727294921875,
+        "x1": 185.0139923095703,
+        "y1": 335.739990234375,
+        "width": 139.86999130249023,
+        "height": 74.5672607421875,
+        "center_x": 115.0789966583252,
+        "center_y": 298.45635986328125
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 14,
+      "reading_order_end": 18,
+      "confidence": 0.7,
+      "explanation": {
+        "summary": "Detected as EDUCATION.",
+        "reasons": [
+          "Heading partially matched section dictionary",
+          "Font size larger than body average",
+          "Heading is Title Case"
+        ],
+        "matched_rules": [
+          "Dictionary Partial Match: 'education'",
+          "Font Size 13.92 > Avg 10.12",
+          "Title Case",
+          "Standard Left Alignment",
+          "Concise Line Length <= 60 chars"
+        ],
+        "failed_rules": [
+          "Not Bold"
+        ],
+        "confidence_breakdown": {
+          "dictionary": 0.25,
+          "font": 0.15,
+          "font_weight": 0.0,
+          "capitalization": 0.05,
+          "geometry": 0.05,
+          "spacing": 0.05,
+          "reading_order": 0.1,
+          "content_pattern": 0.05
+        }
+      },
+      "statistics": {
+        "block_count": 5,
+        "paragraph_count": 5,
+        "line_count": 6,
+        "word_count": 15,
+        "character_count": 121,
+        "average_font_size": 10.85,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 14,
+        "end_reading_order": 18
+      },
+      "section_order_metadata": {
+        "section_index": 3,
+        "previous_section": "SUMMARY",
+        "next_section": "EXPERIENCE"
+      },
+      "detection_metadata": {
+        "detected_by": "HeadingDictionary",
+        "dictionary_alias": "Education And Training",
+        "canonical_type": "EDUCATION",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Heading partially matched section dictionary",
+        "Font size larger than body average",
+        "Heading is Title Case"
+      ]
+    },
+    {
+      "section_id": "sec_p1_experience_4",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "EXPERIENCE",
+      "title": "Experience",
+      "heading_block_id": "p1_b40",
+      "start_block_id": "p1_b40",
+      "end_block_id": "p1_b26",
+      "block_ids": [
+        "p1_b40",
+        "p1_b15",
+        "p1_b16",
+        "p1_b42",
+        "p1_b17",
+        "p1_b43",
+        "p1_b18",
+        "p1_b45",
+        "p1_b20",
+        "p1_b21",
+        "p1_b27",
+        "p1_b22",
+        "p1_b23",
+        "p1_b49",
+        "p1_b24",
+        "p1_b25",
+        "p1_b51",
+        "p1_b26"
+      ],
+      "paragraph_ids": [
+        "p1_b40_p0",
+        "p1_b15_p0",
+        "p1_b16_p0",
+        "p1_b42_p0",
+        "p1_b17_p0",
+        "p1_b43_p0",
+        "p1_b18_p0",
+        "p1_b45_p0",
+        "p1_b20_p0",
+        "p1_b21_p0",
+        "p1_b27_p0",
+        "p1_b22_p0",
+        "p1_b23_p0",
+        "p1_b49_p0",
+        "p1_b24_p0",
+        "p1_b25_p0",
+        "p1_b51_p0",
+        "p1_b26_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.14400100708008,
+        "y0": 331.522705078125,
+        "x1": 365.2760009765625,
+        "y1": 511.94000244140625,
+        "width": 320.1319999694824,
+        "height": 180.41729736328125,
+        "center_x": 205.2100009918213,
+        "center_y": 421.7313537597656
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 19,
+      "reading_order_end": 36,
+      "confidence": 0.8,
+      "explanation": {
+        "summary": "Detected as EXPERIENCE.",
+        "reasons": [
+          "Heading matched section dictionary",
+          "Font size larger than body average",
+          "Heading is Title Case"
+        ],
+        "matched_rules": [
+          "Dictionary Exact Match: 'experience'",
+          "Font Size 13.92 > Avg 10.12",
+          "Title Case",
+          "Standard Left Alignment",
+          "Concise Line Length <= 60 chars"
+        ],
+        "failed_rules": [
+          "Not Bold"
+        ],
+        "confidence_breakdown": {
+          "dictionary": 0.35,
+          "font": 0.15,
+          "font_weight": 0.0,
+          "capitalization": 0.05,
+          "geometry": 0.05,
+          "spacing": 0.05,
+          "reading_order": 0.1,
+          "content_pattern": 0.05
+        }
+      },
+      "statistics": {
+        "block_count": 18,
+        "paragraph_count": 18,
+        "line_count": 18,
+        "word_count": 38,
+        "character_count": 267,
+        "average_font_size": 10.29,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 19,
+        "end_reading_order": 36
+      },
+      "section_order_metadata": {
+        "section_index": 4,
+        "previous_section": "EDUCATION",
+        "next_section": "LANGUAGES"
+      },
+      "detection_metadata": {
+        "detected_by": "HeadingDictionary",
+        "dictionary_alias": "Experience",
+        "canonical_type": "EXPERIENCE",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Heading matched section dictionary",
+        "Font size larger than body average",
+        "Heading is Title Case"
+      ]
+    },
+    {
+      "section_id": "sec_p1_languages_5",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "LANGUAGES",
+      "title": "Languages",
+      "heading_block_id": "p1_b28",
+      "start_block_id": "p1_b28",
+      "end_block_id": "p1_b33",
+      "block_ids": [
+        "p1_b28",
+        "p1_b55",
+        "p1_b29",
+        "p1_b30",
+        "p1_b31",
+        "p1_b34",
+        "p1_b32",
+        "p1_b35",
+        "p1_b33"
+      ],
+      "paragraph_ids": [
+        "p1_b28_p0",
+        "p1_b55_p0",
+        "p1_b29_p0",
+        "p1_b30_p0",
+        "p1_b31_p0",
+        "p1_b34_p0",
+        "p1_b32_p0",
+        "p1_b35_p0",
+        "p1_b33_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.14400100708008,
+        "y0": 544.9527587890625,
+        "x1": 343.1759948730469,
+        "y1": 637.510009765625,
+        "width": 298.0319938659668,
+        "height": 92.5572509765625,
+        "center_x": 194.15999794006348,
+        "center_y": 591.2313842773438
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 37,
+      "reading_order_end": 45,
+      "confidence": 0.8,
+      "explanation": {
+        "summary": "Detected as LANGUAGES.",
+        "reasons": [
+          "Heading matched section dictionary",
+          "Font size larger than body average",
+          "Heading is Title Case"
+        ],
+        "matched_rules": [
+          "Dictionary Exact Match: 'languages'",
+          "Font Size 13.92 > Avg 10.12",
+          "Title Case",
+          "Standard Left Alignment",
+          "Concise Line Length <= 60 chars"
+        ],
+        "failed_rules": [
+          "Not Bold"
+        ],
+        "confidence_breakdown": {
+          "dictionary": 0.35,
+          "font": 0.15,
+          "font_weight": 0.0,
+          "capitalization": 0.05,
+          "geometry": 0.05,
+          "spacing": 0.05,
+          "reading_order": 0.1,
+          "content_pattern": 0.05
+        }
+      },
+      "statistics": {
+        "block_count": 9,
+        "paragraph_count": 9,
+        "line_count": 9,
+        "word_count": 19,
+        "character_count": 101,
+        "average_font_size": 10.51,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 37,
+        "end_reading_order": 45
+      },
+      "section_order_metadata": {
+        "section_index": 5,
+        "previous_section": "EXPERIENCE",
+        "next_section": "CERTIFICATIONS"
+      },
+      "detection_metadata": {
+        "detected_by": "HeadingDictionary",
+        "dictionary_alias": "Languages",
+        "canonical_type": "LANGUAGES",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Heading matched section dictionary",
+        "Font size larger than body average",
+        "Heading is Title Case"
+      ]
+    },
+    {
+      "section_id": "sec_p1_certifications_6",
+      "parent_section_id": null,
+      "child_sections": [],
+      "section_type": "CERTIFICATIONS",
+      "title": "Certifications",
+      "heading_block_id": "p1_b60",
+      "start_block_id": "p1_b60",
+      "end_block_id": "p1_b59",
+      "block_ids": [
+        "p1_b60",
+        "p1_b61",
+        "p1_b62",
+        "p1_b63",
+        "p1_b65",
+        "p1_b36",
+        "p1_b39",
+        "p1_b41",
+        "p1_b44",
+        "p1_b46",
+        "p1_b47",
+        "p1_b48",
+        "p1_b50",
+        "p1_b52",
+        "p1_b53",
+        "p1_b54",
+        "p1_b56",
+        "p1_b57",
+        "p1_b58",
+        "p1_b59"
+      ],
+      "paragraph_ids": [
+        "p1_b60_p0",
+        "p1_b61_p0",
+        "p1_b62_p0",
+        "p1_b63_p0",
+        "p1_b65_p0",
+        "p1_b36_p0",
+        "p1_b39_p0",
+        "p1_b41_p0",
+        "p1_b44_p0",
+        "p1_b46_p0",
+        "p1_b47_p0",
+        "p1_b48_p0",
+        "p1_b50_p0",
+        "p1_b52_p0",
+        "p1_b53_p0",
+        "p1_b54_p0",
+        "p1_b56_p0",
+        "p1_b57_p0",
+        "p1_b58_p0",
+        "p1_b59_p0"
+      ],
+      "line_ids": [
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_1",
+        "l_0",
+        "l_0",
+        "l_1",
+        "l_2",
+        "l_3",
+        "l_4",
+        "l_5",
+        "l_6",
+        "l_7",
+        "l_8",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0",
+        "l_0"
+      ],
+      "bounding_box": {
+        "x0": 45.14400100708008,
+        "y0": 53.3960075378418,
+        "x1": 568.0188598632812,
+        "y1": 711.2639770507812,
+        "width": 522.8748588562012,
+        "height": 657.8679695129395,
+        "center_x": 306.58143043518066,
+        "center_y": 382.3299922943115
+      },
+      "page_numbers": [
+        1
+      ],
+      "start_page": 1,
+      "end_page": 1,
+      "column_ids": [
+        0
+      ],
+      "reading_order_start": 46,
+      "reading_order_end": 65,
+      "confidence": 0.8,
+      "explanation": {
+        "summary": "Detected as CERTIFICATIONS.",
+        "reasons": [
+          "Heading matched section dictionary",
+          "Font size larger than body average",
+          "Heading is Title Case"
+        ],
+        "matched_rules": [
+          "Dictionary Exact Match: 'certifications'",
+          "Font Size 13.92 > Avg 10.12",
+          "Title Case",
+          "Standard Left Alignment",
+          "Concise Line Length <= 60 chars"
+        ],
+        "failed_rules": [
+          "Not Bold"
+        ],
+        "confidence_breakdown": {
+          "dictionary": 0.35,
+          "font": 0.15,
+          "font_weight": 0.0,
+          "capitalization": 0.05,
+          "geometry": 0.05,
+          "spacing": 0.05,
+          "reading_order": 0.1,
+          "content_pattern": 0.05
+        }
+      },
+      "statistics": {
+        "block_count": 20,
+        "paragraph_count": 20,
+        "line_count": 29,
+        "word_count": 225,
+        "character_count": 1688,
+        "average_font_size": 10.86,
+        "average_line_spacing": 1.2
+      },
+      "reading_order_metadata": {
+        "start_reading_order": 46,
+        "end_reading_order": 65
+      },
+      "section_order_metadata": {
+        "section_index": 6,
+        "previous_section": "LANGUAGES",
+        "next_section": null
+      },
+      "detection_metadata": {
+        "detected_by": "HeadingDictionary",
+        "dictionary_alias": "Certifications",
+        "canonical_type": "CERTIFICATIONS",
+        "detected_at": "Phase4"
+      },
+      "detection_reason": [
+        "Heading matched section dictionary",
+        "Font size larger than body average",
+        "Heading is Title Case"
+      ]
+    }
+  ]
+}

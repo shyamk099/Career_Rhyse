@@ -1,0 +1,10 @@
+{
+  "English": ["english", "eng"],
+  "Hindi": ["hindi", "hin"],
+  "Telugu": ["telugu", "tel"],
+  "Tamil": ["tamil", "tam"],
+  "French": ["french", "fre", "fra"],
+  "German": ["german", "ger", "deu"],
+  "Japanese": ["japanese", "jpn"],
+  "Spanish": ["spanish", "spa"]
+}

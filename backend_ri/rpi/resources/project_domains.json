@@ -1,0 +1,7 @@
+{
+  "Data Engineering": ["spark", "pyspark", "kafka", "hadoop", "etl", "pipeline", "airflow", "databricks", "dbt", "data warehouse"],
+  "Machine Learning": ["tensorflow", "pytorch", "keras", "scikit-learn", "model", "neural network", "classification", "nlp"],
+  "Cloud & DevOps": ["aws", "azure", "gcp", "docker", "kubernetes", "terraform", "ci/cd", "jenkins"],
+  "Full Stack": ["react", "node", "express", "django", "flask", "spring", "angular", "rest api"],
+  "Web Development": ["html", "css", "javascript", "bootstrap", "tailwind", "web"]
+}

@@ -1,0 +1,125 @@
+{
+  "en": {
+    "CONTACT": [
+      "contact",
+      "contact info",
+      "contact information",
+      "personal details",
+      "contact details",
+      "get in touch",
+      "personal info",
+      "contact me"
+    ],
+    "SUMMARY": [
+      "summary",
+      "professional summary",
+      "profile",
+      "career profile",
+      "executive summary",
+      "about me",
+      "objective",
+      "career objective",
+      "personal profile",
+      "overview"
+    ],
+    "EXPERIENCE": [
+      "experience",
+      "work experience",
+      "professional experience",
+      "employment history",
+      "career history",
+      "work history",
+      "experience history",
+      "relevant experience",
+      "industry experience",
+      "consulting experience",
+      "internship experience",
+      "employment record",
+      "positions held"
+    ],
+    "EDUCATION": [
+      "education",
+      "academic background",
+      "academic qualifications",
+      "academic history",
+      "education and training",
+      "educational qualifications",
+      "academic profile",
+      "qualifications",
+      "academic qualification"
+    ],
+    "PROJECTS": [
+      "projects",
+      "key projects",
+      "personal projects",
+      "technical projects",
+      "academic projects",
+      "featured projects",
+      "selected projects",
+      "professional projects"
+    ],
+    "SKILLS": [
+      "skills",
+      "technical skills",
+      "core competencies",
+      "soft skills",
+      "key skills",
+      "technologies",
+      "areas of expertise",
+      "domain skills",
+      "tech stack",
+      "technical expertise",
+      "expertise",
+      "competencies",
+      "toolset"
+    ],
+    "CERTIFICATIONS": [
+      "certifications",
+      "licenses",
+      "certificates",
+      "professional certifications",
+      "credentials",
+      "licenses and certifications"
+    ],
+    "LANGUAGES": [
+      "languages",
+      "language proficiency",
+      "languages spoken"
+    ],
+    "ACHIEVEMENTS": [
+      "achievements",
+      "honors",
+      "awards",
+      "key achievements",
+      "honors and awards",
+      "accomplishments",
+      "key accomplishments"
+    ],
+    "PUBLICATIONS": [
+      "publications",
+      "research papers",
+      "articles"
+    ],
+    "VOLUNTEERING": [
+      "volunteering",
+      "volunteer work",
+      "community involvement",
+      "social service"
+    ],
+    "INTERESTS": [
+      "interests",
+      "hobbies",
+      "activities",
+      "extracurricular activities"
+    ],
+    "REFERENCES": [
+      "references",
+      "referees"
+    ],
+    "OTHER": [
+      "additional information",
+      "miscellaneous",
+      "declaration"
+    ]
+  }
+}

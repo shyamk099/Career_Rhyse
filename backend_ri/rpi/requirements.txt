@@ -1,0 +1,8 @@
+# Requirements for RPI Engine Foundation Architecture
+
+# Core dependencies (Will be utilized in Phase 2 implementation)
+PyMuPDF>=1.23.0
+pdfplumber>=0.10.0
+python-docx>=1.0.0
+spacy>=3.7.0
+pydantic>=2.0.0

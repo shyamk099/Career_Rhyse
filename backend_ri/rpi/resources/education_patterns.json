@@ -1,0 +1,22 @@
+{
+  "gpa_patterns": [
+    "(?:cgpa|gpa|marks|percentage|aggregate)[:\\s]*(\\d{1,2}(?:\\.\\d{1,2})?)\\s*(?:/\\s*(\\d{1,2}))?",
+    "(\\d{1,2}(?:\\.\\d{1,2})?)\\s*(?:cgpa|gpa)",
+    "(\\d{1,2}(?:\\.\\d{1,2})?)\\s*%"
+  ],
+  "honors": [
+    "first class with distinction",
+    "first class",
+    "second class",
+    "distinction",
+    "gold medal",
+    "gold medalist",
+    "dean's list",
+    "cum laude",
+    "magna cum laude",
+    "summa cum laude",
+    "merit scholarship",
+    "topper",
+    "rank holder"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "pyspark": "Apache Spark",
+  "spark": "Apache Spark",
+  "python3": "Python",
+  "postgres": "PostgreSQL",
+  "k8s": "Kubernetes"
+}

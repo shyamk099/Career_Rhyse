@@ -1,0 +1,7 @@
+{
+  "Native": ["native", "mother tongue", "c2"],
+  "Fluent": ["fluent", "full professional", "c1"],
+  "Professional": ["professional", "working proficiency", "b2"],
+  "Intermediate": ["intermediate", "conversational", "b1"],
+  "Basic": ["basic", "elementary", "beginner", "a2", "a1"]
+}

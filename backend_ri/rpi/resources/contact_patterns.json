@@ -1,0 +1,43 @@
+{
+  "email": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+  "phone": [
+    "\\+?\\d{1,4}[\\s.-]?\\(?\\d{1,4}?\\)?[\\s.-]?\\d{1,4}[\\s.-]?\\d{1,9}",
+    "\\(\\d{3}\\)\\s*\\d{3}[-\\s]?\\d{4}",
+    "\\b\\d{10}\\b",
+    "\\b\\d{3}[-.\\s]\\d{3}[-.\\s]\\d{4}\\b"
+  ],
+  "location_keywords": [
+    "remote",
+    "hybrid",
+    "onsite",
+    "india",
+    "usa",
+    "united states",
+    "uk",
+    "united kingdom",
+    "canada",
+    "australia",
+    "germany",
+    "singapore",
+    "dubai",
+    "uae",
+    "hyderabad",
+    "bangalore",
+    "bengaluru",
+    "mumbai",
+    "pune",
+    "delhi",
+    "chennai",
+    "noida",
+    "gurgaon",
+    "gurugram",
+    "new york",
+    "san francisco",
+    "london",
+    "telangana",
+    "karnataka",
+    "maharashtra",
+    "california",
+    "texas"
+  ]
+}

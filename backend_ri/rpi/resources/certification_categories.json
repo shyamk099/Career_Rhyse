@@ -1,0 +1,13 @@
+{
+  "Cloud": ["aws", "azure", "gcp", "cloud"],
+  "Data Engineering": ["data engineer", "spark", "databricks", "snowflake", "big data"],
+  "Artificial Intelligence": ["ai", "artificial intelligence"],
+  "Machine Learning": ["machine learning", "ml", "tensorflow"],
+  "Cyber Security": ["security", "cissp", "ceh", "comptia security+"],
+  "Networking": ["cisco", "ccna", "ccnp", "network"],
+  "Programming": ["python", "java", "developer"],
+  "Database": ["oracle", "sql", "mysql", "postgres", "database"],
+  "DevOps": ["devops", "kubernetes", "docker", "terraform"],
+  "Project Management": ["pmp", "pmi", "project management"],
+  "Agile": ["agile", "scrum", "csm", "pspo"]
+}

@@ -1,0 +1,9 @@
+{
+  "Academic Project": ["academic", "coursework", "university", "college", "thesis"],
+  "Capstone Project": ["capstone", "major project", "final year project"],
+  "Research Project": ["research", "paper", "publication", "lab"],
+  "Personal Project": ["personal", "side project", "hobby", "self"],
+  "Internship Project": ["internship", "intern"],
+  "Open Source Project": ["open source", "contribution", "github repo"],
+  "Professional Project": ["professional", "client", "corporate", "accenture", "google", "microsoft"]
+}

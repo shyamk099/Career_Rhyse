@@ -1,0 +1,29 @@
+{
+  "thresholds": {
+    "fresher":    { "min_months": 0,   "max_months": 11  },
+    "junior":     { "min_months": 12,  "max_months": 35  },
+    "mid":        { "min_months": 36,  "max_months": 71  },
+    "senior":     { "min_months": 72,  "max_months": 119 },
+    "lead":       { "min_months": 120, "max_months": 179 },
+    "principal":  { "min_months": 180, "max_months": 239 }
+  },
+  "title_overrides": {
+    "c_level": ["ceo", "cto", "coo", "ciso", "cfo", "chief", "president", "founder", "co-founder"],
+    "principal": ["principal", "distinguished", "staff engineer", "fellow"],
+    "lead": ["lead", "tech lead", "team lead", "engineering manager", "head of", "director"],
+    "senior": ["senior", "sr.", "sr "],
+    "junior": ["junior", "jr.", "jr ", "associate", "trainee", "intern"]
+  },
+  "domain_keywords": {
+    "Data Engineering":       ["spark", "airflow", "kafka", "hadoop", "databricks", "hive", "flink", "etl", "data pipeline", "data warehouse", "snowflake", "redshift", "bigquery"],
+    "Machine Learning":       ["machine learning", "ml", "deep learning", "nlp", "computer vision", "tensorflow", "pytorch", "scikit-learn", "xgboost", "neural network"],
+    "Backend Engineering":    ["fastapi", "django", "flask", "node", "express", "spring", "rest api", "microservices", "graphql", "grpc"],
+    "Frontend Engineering":   ["react", "angular", "vue", "nextjs", "typescript", "javascript", "html", "css", "tailwind"],
+    "Cloud Engineering":      ["aws", "azure", "gcp", "kubernetes", "docker", "terraform", "helm", "devops", "ci/cd", "lambda", "s3", "ec2"],
+    "Database Engineering":   ["sql", "postgresql", "mysql", "mongodb", "redis", "cassandra", "oracle", "database", "nosql"],
+    "Cybersecurity":          ["security", "penetration testing", "vulnerability", "siem", "soc", "firewall", "encryption", "owasp"],
+    "Mobile Engineering":     ["android", "ios", "flutter", "react native", "swift", "kotlin", "xcode"],
+    "ERP / Finance":          ["sap", "oracle erp", "p2p", "procure to pay", "accounts payable", "accounts receivable", "erp"],
+    "General Software Engineering": []
+  }
+}

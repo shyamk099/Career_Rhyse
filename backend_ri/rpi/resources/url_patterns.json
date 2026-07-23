@@ -1,0 +1,13 @@
+{
+  "linkedin": "linkedin\\.com/(?:in|pub|company)/[a-zA-Z0-9_-]+",
+  "github": "github\\.com/[a-zA-Z0-9_-]+",
+  "portfolio_domains": [
+    "github.io",
+    "vercel.app",
+    "netlify.app",
+    "notion.site",
+    "webflow.io",
+    "wixsite.com"
+  ],
+  "generic_url": "https?://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(?:/[^\\s]*)?"
+}

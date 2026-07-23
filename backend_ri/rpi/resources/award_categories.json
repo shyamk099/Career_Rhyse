@@ -1,0 +1,9 @@
+{
+  "Academic": ["dean's list", "scholarship", "gold medal", "first rank", "academic"],
+  "Professional": ["employee of the month", "best performer", "star award", "spot light", "excellence"],
+  "Competition": ["hackathon", "winner", "1st place", "runner up", "codeathon", "competition"],
+  "Research": ["best paper", "patent", "publication award"],
+  "Open Source": ["open source", "contributor of the year"],
+  "Volunteer": ["volunteer award", "service award"],
+  "Leadership": ["leadership", "captain", "lead"]
+}

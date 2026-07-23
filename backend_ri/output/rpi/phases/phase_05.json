@@ -1,0 +1,878 @@
+{
+  "pipeline_metadata": {
+    "phase": "Phase 5 - Entity Extraction Engine (Contact, Experience, Education, Skills, Project, Certification, Awards, Languages)",
+    "file_path": "C:\\Users\\shyam\\OneDrive\\Desktop\\Rhyse\\Career_Rhyse\\Career_Rhyse\\test data\\Praneethkumar_Resume.pdf",
+    "processing_time_ms": 68.55
+  },
+  "statistics": {
+    "entities_found": 13,
+    "emails_found": 1,
+    "phones_found": 1,
+    "locations_found": 1,
+    "profiles_found": 0,
+    "urls_found": 0,
+    "experiences_found": 1,
+    "total_experience_months": 32,
+    "total_experience_text": "2 yrs 8 mos",
+    "education_entries_found": 1,
+    "skills_found": 3,
+    "projects_found": 0,
+    "certifications_found": 1,
+    "awards_found": 0,
+    "languages_found": 3,
+    "publications_found": 0,
+    "memberships_found": 0,
+    "volunteer_entries_found": 0,
+    "technical_skills": 2,
+    "soft_skills": 1,
+    "duplicates_removed": 1
+  },
+  "contact_intelligence": {
+    "full_name": {
+      "value": "Velidandla",
+      "entity_id": "contact_name_001",
+      "raw": "Velidandla",
+      "normalized_value": "Velidandla",
+      "alternate_formats": [],
+      "metadata": {
+        "confidence": 0.99,
+        "source": "scoring_engine",
+        "extractor": "NameExtractor",
+        "rule": "Top Page Positioning, Prominent Font Size 36.0, Single Word Name, Title Case / Upper Case Formatting",
+        "normalized": true,
+        "validated": true,
+        "matched_pattern": "Line Reconstruction Engine",
+        "normalization_applied": null,
+        "validation_messages": []
+      }
+    },
+    "emails": [
+      {
+        "value": "praneevelidandla@gmail.com",
+        "entity_id": "contact_email_001",
+        "raw": "praneevelidandla@gmail.com",
+        "normalized_value": "praneevelidandla@gmail.com",
+        "alternate_formats": [],
+        "metadata": {
+          "confidence": 0.99,
+          "source": "regex",
+          "extractor": "EmailExtractor",
+          "rule": "RFC5322",
+          "normalized": true,
+          "validated": true,
+          "matched_pattern": null,
+          "normalization_applied": null,
+          "validation_messages": []
+        }
+      }
+    ],
+    "phones": [
+      {
+        "value": "+91 7893382953",
+        "entity_id": "contact_phone_001",
+        "raw": "+91 7893382953",
+        "normalized_value": "917893382953",
+        "alternate_formats": [
+          "7893382953"
+        ],
+        "metadata": {
+          "confidence": 0.95,
+          "source": "regex",
+          "extractor": "PhoneExtractor",
+          "rule": "InternationalFormat",
+          "normalized": true,
+          "validated": true,
+          "matched_pattern": null,
+          "normalization_applied": null,
+          "validation_messages": []
+        }
+      }
+    ],
+    "location": {
+      "city": "Bengaluru",
+      "state": null,
+      "country": "India",
+      "postal_code": "560045",
+      "raw_text": "Bengaluru, India 560045",
+      "is_remote": false,
+      "is_hybrid": false
+    },
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "website": null,
+    "leetcode": null,
+    "hackerrank": null,
+    "codechef": null,
+    "codeforces": null,
+    "atcoder": null,
+    "topcoder": null,
+    "geeksforgeeks": null,
+    "kaggle": null,
+    "stackoverflow": null,
+    "medium": null,
+    "devto": null,
+    "hashnode": null,
+    "behance": null,
+    "dribbble": null,
+    "twitter": null,
+    "youtube": null,
+    "other_links": [],
+    "raw_text": "praneevelidandla@gmail.com\n+91 7893382953\nBengaluru, India 560045\nVelidandla",
+    "confidence": 0.98,
+    "completeness": {
+      "score": 66,
+      "available": [
+        "Name",
+        "Email",
+        "Phone",
+        "Location"
+      ],
+      "missing": [
+        "LinkedIn",
+        "GitHub"
+      ]
+    }
+  },
+  "experience_intelligence": {
+    "experiences": [
+      {
+        "experience_id": "exp_entry_001",
+        "company": {
+          "value": "Technology And Science",
+          "entity_id": "exp_company_001",
+          "raw": "Technology And Science",
+          "normalized_value": "Technology And Science",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "CompanyExtractor",
+            "rule": "CompanyKeywordMatch",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "designation": null,
+        "employment_type": {
+          "value": "Full Time",
+          "entity_id": "exp_emp_type_001",
+          "raw": "Full Time",
+          "normalized_value": "Full Time",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.9,
+            "source": "rule_engine",
+            "extractor": "EmploymentTypeClassifier",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "location": null,
+        "start_date": {
+          "value": "2023-12",
+          "entity_id": "exp_start_date_001",
+          "raw": "12 2023",
+          "normalized_value": "2023-12",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "regex",
+            "extractor": "EmploymentDateExtractor",
+            "rule": "YYYY-MM Normalization",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "end_date": {
+          "value": "Present",
+          "entity_id": "exp_end_date_001",
+          "raw": "Current",
+          "normalized_value": "Present",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "regex",
+            "extractor": "EmploymentDateExtractor",
+            "rule": "YYYY-MM Normalization",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "is_current": true,
+        "duration_months": 32,
+        "duration_text": "2 yrs 8 mos",
+        "technologies": [],
+        "responsibilities": [
+          "Technology And Science",
+          "Madanapalle",
+          "/2020",
+          "Diploma:",
+          "Loyola Polytechnic (YSRR)",
+          "Pulivendula",
+          "/2017",
+          "High School:",
+          "SSC",
+          "Sri.G. Venkatappa Memorial",
+          "High School",
+          "Pulivendula",
+          "Experience",
+          "Banglore, India",
+          "/2023 - Current",
+          "processes.",
+          "and supported in UAT testings.",
+          "imely and accurate processing."
+        ],
+        "achievements": [],
+        "raw_text": "Technology And Science\nMadanapalle\n04/2020\nDiploma:\nLoyola Polytechnic (YSRR)\nPulivendula\n04/2017\nHigh School:\nSSC\nSri.G. Venkatappa Memorial\nHigh School\nPulivendula\nExperience\nBanglore, India\n12/2023 - Current\nprocesses.\nand supported in UAT testings.\ntimely and accurate processing.",
+        "confidence": 0.95
+      }
+    ],
+    "timeline": {
+      "total_experience_months": 32,
+      "total_experience_text": "2 yrs 8 mos",
+      "current_company": "Technology And Science",
+      "career_gaps": [],
+      "overlapping_jobs": []
+    },
+    "total_experience_months": 32,
+    "total_experience_text": "2 yrs 8 mos",
+    "overall_confidence": 0.95
+  },
+  "education_intelligence": {
+    "education_entries": [
+      {
+        "education_id": "edu_entry_001",
+        "institution": {
+          "value": "Madanapalle Institute Of",
+          "entity_id": "edu_institution_001",
+          "raw": "Madanapalle Institute Of",
+          "normalized_value": "Madanapalle Institute Of",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "InstitutionExtractor",
+            "rule": "KeywordMatch",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "degree": {
+          "value": "B.Tech",
+          "entity_id": "edu_degree_001",
+          "raw": "bachelor of technology",
+          "normalized_value": "B.Tech",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "DegreeExtractor",
+            "rule": "AliasMatch",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "specialization": {
+          "value": "Electrical Engineering",
+          "entity_id": "edu_specialization_001",
+          "raw": "electrical engineering",
+          "normalized_value": "Electrical Engineering",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "SpecializationExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "education_type": {
+          "value": "Full Time",
+          "entity_id": "edu_type_001",
+          "raw": "Full Time",
+          "normalized_value": "Full Time",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "rule_engine",
+            "extractor": "EducationTypeClassifier",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "location": null,
+        "start_date": null,
+        "end_date": {
+          "value": "2023-05",
+          "entity_id": "edu_end_date_001",
+          "raw": "2023",
+          "normalized_value": "2023-05",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.9,
+            "source": "regex",
+            "extractor": "EducationDateExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "is_current": false,
+        "duration_months": 12,
+        "grade": null,
+        "honors": [],
+        "achievements": [],
+        "raw_text": "Education And Training\n03/2023\nBachelor of Technology:\nElectrical Engineering\nMadanapalle Institute Of\nElectrical Engineering",
+        "confidence": 0.7
+      }
+    ],
+    "timeline": {
+      "entries": [
+        {
+          "education_id": "edu_entry_001",
+          "institution": {
+            "value": "Madanapalle Institute Of",
+            "entity_id": "edu_institution_001",
+            "raw": "Madanapalle Institute Of",
+            "normalized_value": "Madanapalle Institute Of",
+            "alternate_formats": [],
+            "metadata": {
+              "confidence": 0.95,
+              "source": "dictionary",
+              "extractor": "InstitutionExtractor",
+              "rule": "KeywordMatch",
+              "normalized": true,
+              "validated": true,
+              "matched_pattern": null,
+              "normalization_applied": null,
+              "validation_messages": []
+            }
+          },
+          "degree": {
+            "value": "B.Tech",
+            "entity_id": "edu_degree_001",
+            "raw": "bachelor of technology",
+            "normalized_value": "B.Tech",
+            "alternate_formats": [],
+            "metadata": {
+              "confidence": 0.95,
+              "source": "dictionary",
+              "extractor": "DegreeExtractor",
+              "rule": "AliasMatch",
+              "normalized": true,
+              "validated": true,
+              "matched_pattern": null,
+              "normalization_applied": null,
+              "validation_messages": []
+            }
+          },
+          "specialization": {
+            "value": "Electrical Engineering",
+            "entity_id": "edu_specialization_001",
+            "raw": "electrical engineering",
+            "normalized_value": "Electrical Engineering",
+            "alternate_formats": [],
+            "metadata": {
+              "confidence": 0.95,
+              "source": "dictionary",
+              "extractor": "SpecializationExtractor",
+              "rule": "",
+              "normalized": true,
+              "validated": true,
+              "matched_pattern": null,
+              "normalization_applied": null,
+              "validation_messages": []
+            }
+          },
+          "education_type": {
+            "value": "Full Time",
+            "entity_id": "edu_type_001",
+            "raw": "Full Time",
+            "normalized_value": "Full Time",
+            "alternate_formats": [],
+            "metadata": {
+              "confidence": 0.95,
+              "source": "rule_engine",
+              "extractor": "EducationTypeClassifier",
+              "rule": "",
+              "normalized": true,
+              "validated": true,
+              "matched_pattern": null,
+              "normalization_applied": null,
+              "validation_messages": []
+            }
+          },
+          "location": null,
+          "start_date": null,
+          "end_date": {
+            "value": "2023-05",
+            "entity_id": "edu_end_date_001",
+            "raw": "2023",
+            "normalized_value": "2023-05",
+            "alternate_formats": [],
+            "metadata": {
+              "confidence": 0.9,
+              "source": "regex",
+              "extractor": "EducationDateExtractor",
+              "rule": "",
+              "normalized": true,
+              "validated": true,
+              "matched_pattern": null,
+              "normalization_applied": null,
+              "validation_messages": []
+            }
+          },
+          "is_current": false,
+          "duration_months": 12,
+          "grade": null,
+          "honors": [],
+          "achievements": [],
+          "raw_text": "Education And Training\n03/2023\nBachelor of Technology:\nElectrical Engineering\nMadanapalle Institute Of\nElectrical Engineering",
+          "confidence": 0.7
+        }
+      ],
+      "highest_degree": "B.Tech",
+      "latest_education": "Madanapalle Institute Of",
+      "earliest_education": "Madanapalle Institute Of",
+      "total_education_duration_months": 12,
+      "current_education": null
+    },
+    "overall_confidence": 0.7
+  },
+  "skills_intelligence": {
+    "skills": [
+      {
+        "skill_id": "skill_001",
+        "skill_name": " P2P",
+        "normalized_skill": " P2P",
+        "category": "Tools",
+        "subcategory": null,
+        "aliases": [
+          " P2P"
+        ],
+        "proficiency": "Advanced",
+        "inferred_years": 2.7,
+        "mentioned_count": 1,
+        "confidence": 0.98,
+        "source_locations": [
+          "Skills"
+        ],
+        "metadata": {
+          "confidence": 0.98,
+          "source": "dictionary",
+          "extractor": "SkillExtractor",
+          "rule": "ExactMatch",
+          "normalized": true,
+          "validated": true,
+          "matched_pattern": null,
+          "normalization_applied": null,
+          "validation_messages": []
+        }
+      },
+      {
+        "skill_id": "skill_002",
+        "skill_name": " Risk",
+        "normalized_skill": " Risk",
+        "category": "Tools",
+        "subcategory": null,
+        "aliases": [
+          " RISK"
+        ],
+        "proficiency": "Advanced",
+        "inferred_years": 2.7,
+        "mentioned_count": 1,
+        "confidence": 0.98,
+        "source_locations": [
+          "Skills"
+        ],
+        "metadata": {
+          "confidence": 0.98,
+          "source": "dictionary",
+          "extractor": "SkillExtractor",
+          "rule": "ExactMatch",
+          "normalized": true,
+          "validated": true,
+          "matched_pattern": null,
+          "normalization_applied": null,
+          "validation_messages": []
+        }
+      },
+      {
+        "skill_id": "skill_003",
+        "skill_name": "Collaboration",
+        "normalized_skill": "Collaboration",
+        "category": "Soft Skills",
+        "subcategory": null,
+        "aliases": [
+          "Collaboration"
+        ],
+        "proficiency": "Intermediate",
+        "inferred_years": 2.7,
+        "mentioned_count": 1,
+        "confidence": 0.88,
+        "source_locations": [
+          "Summary"
+        ],
+        "metadata": {
+          "confidence": 0.88,
+          "source": "text_mining",
+          "extractor": "SkillExtractor",
+          "rule": "ExactMatch",
+          "normalized": true,
+          "validated": true,
+          "matched_pattern": null,
+          "normalization_applied": null,
+          "validation_messages": []
+        }
+      }
+    ],
+    "skill_profile": {
+      "total_skills": 3,
+      "technical_skills": 2,
+      "soft_skills": 1,
+      "cloud_skills": 0,
+      "programming_languages": [],
+      "frameworks": [],
+      "databases": [],
+      "tools": [
+        " P2P",
+        " Risk"
+      ],
+      "top_skills": [
+        " P2P",
+        " Risk",
+        "Collaboration"
+      ],
+      "primary_domain": "General Software Engineering"
+    },
+    "overall_confidence": 0.95
+  },
+  "project_intelligence": {
+    "projects": [],
+    "timeline": {
+      "entries": [],
+      "total_projects": 0,
+      "professional_projects": 0,
+      "academic_projects": 0,
+      "personal_projects": 0,
+      "current_projects": 0,
+      "earliest_project": null,
+      "latest_project": null
+    },
+    "project_profile": {
+      "total_projects": 0,
+      "domains": [],
+      "technologies": [],
+      "project_types": [],
+      "most_used_technologies": [],
+      "primary_project_domain": null,
+      "github_projects": 0,
+      "open_source_projects": 0
+    },
+    "overall_confidence": 1.0
+  },
+  "certification_intelligence": {
+    "certifications": [
+      {
+        "certification_id": "cert_entry_001",
+        "certification_name": {
+          "value": "Praneeth Kumar",
+          "entity_id": "cert_name_001",
+          "raw": "Praneeth Kumar",
+          "normalized_value": "Praneeth Kumar",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "heading_heuristic",
+            "extractor": "CertificationNameExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "normalized_name": "Praneeth Kumar",
+        "issuing_organization": null,
+        "certification_category": {
+          "value": "Others",
+          "entity_id": "cert_cat_001",
+          "raw": "Others",
+          "normalized_value": "Others",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.75,
+            "source": "rule_engine",
+            "extractor": "CertificationCategoryClassifier",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "credential_id": {
+          "value": "entifying",
+          "entity_id": "cert_cred_id_001",
+          "raw": "entifying",
+          "normalized_value": "entifying",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "regex",
+            "extractor": "CertificationIdExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "issue_date": null,
+        "expiry_date": null,
+        "never_expires": true,
+        "verification_url": null,
+        "skills": [],
+        "verification_status": "Active",
+        "confidence": 0.8,
+        "metadata": null
+      }
+    ],
+    "certification_profile": {
+      "total_certifications": 1,
+      "active_certifications": 1,
+      "expired_certifications": 0,
+      "cloud_certifications": 0,
+      "ai_certifications": 0,
+      "providers": [],
+      "certification_categories": [
+        "Others"
+      ],
+      "most_common_provider": null
+    },
+    "overall_confidence": 0.8
+  },
+  "awards_intelligence": {
+    "awards": [],
+    "publications": [],
+    "memberships": [],
+    "volunteer_entries": [],
+    "awards_profile": {
+      "total_awards": 0,
+      "academic_awards": 0,
+      "professional_awards": 0,
+      "competition_awards": 0,
+      "latest_award": null,
+      "organizations": []
+    },
+    "overall_confidence": 1.0
+  },
+  "language_intelligence": {
+    "languages": [
+      {
+        "language_id": "lang_entry_001",
+        "language_name": {
+          "value": "English",
+          "entity_id": "lang_name_001",
+          "raw": "English",
+          "normalized_value": "English",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "LanguageExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "reading_proficiency": "Fluent",
+        "writing_proficiency": "Fluent",
+        "speaking_proficiency": "Fluent",
+        "overall_proficiency": "Fluent",
+        "is_native": false,
+        "confidence": 0.95,
+        "metadata": null
+      },
+      {
+        "language_id": "lang_entry_002",
+        "language_name": {
+          "value": "Hindi",
+          "entity_id": "lang_name_002",
+          "raw": "Hindi",
+          "normalized_value": "Hindi",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "LanguageExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "reading_proficiency": "Fluent",
+        "writing_proficiency": "Fluent",
+        "speaking_proficiency": "Fluent",
+        "overall_proficiency": "Fluent",
+        "is_native": false,
+        "confidence": 0.95,
+        "metadata": null
+      },
+      {
+        "language_id": "lang_entry_003",
+        "language_name": {
+          "value": "Telugu",
+          "entity_id": "lang_name_003",
+          "raw": "Telugu",
+          "normalized_value": "Telugu",
+          "alternate_formats": [],
+          "metadata": {
+            "confidence": 0.95,
+            "source": "dictionary",
+            "extractor": "LanguageExtractor",
+            "rule": "",
+            "normalized": true,
+            "validated": true,
+            "matched_pattern": null,
+            "normalization_applied": null,
+            "validation_messages": []
+          }
+        },
+        "reading_proficiency": "Fluent",
+        "writing_proficiency": "Fluent",
+        "speaking_proficiency": "Fluent",
+        "overall_proficiency": "Fluent",
+        "is_native": false,
+        "confidence": 0.95,
+        "metadata": null
+      }
+    ],
+    "language_profile": {
+      "languages_known": [
+        "English",
+        "Hindi",
+        "Telugu"
+      ],
+      "native_languages": [],
+      "professional_languages": [
+        "English",
+        "Hindi",
+        "Telugu"
+      ],
+      "multilingual": true,
+      "primary_language": "English"
+    },
+    "overall_confidence": 0.95
+  },
+  "validation": {
+    "contact_validation": {
+      "is_valid": true,
+      "has_name": true,
+      "email_count": 1,
+      "phone_count": 1,
+      "warnings": []
+    },
+    "experience_validation": {
+      "is_valid": false,
+      "experience_count": 1,
+      "warnings": [
+        "Experience Entry #1 missing job designation"
+      ]
+    },
+    "education_validation": {
+      "is_valid": true,
+      "education_count": 1,
+      "warnings": []
+    },
+    "skill_validation": {
+      "is_valid": true,
+      "skills_count": 3,
+      "warnings": []
+    },
+    "project_validation": {
+      "is_valid": true,
+      "project_count": 0,
+      "warnings": []
+    },
+    "certification_validation": {
+      "is_valid": false,
+      "certification_count": 1,
+      "warnings": [
+        "Certification Entry #1 missing issuing organization"
+      ]
+    },
+    "award_validation": {
+      "is_valid": true,
+      "award_count": 0,
+      "warnings": []
+    },
+    "language_validation": {
+      "is_valid": true,
+      "language_count": 3,
+      "warnings": []
+    },
+    "is_valid": false
+  },
+  "diagnostics": {
+    "warnings": [
+      "Experience Entry #1 missing job designation",
+      "Certification Entry #1 missing issuing organization"
+    ],
+    "duplicates_removed": 1,
+    "invalid_urls": 0,
+    "failed_patterns": 0,
+    "validation_errors": 2,
+    "normalization_changes": 14,
+    "confidence_calculation": {
+      "contact_confidence": 0.98,
+      "experience_confidence": 0.95,
+      "education_confidence": 0.7,
+      "skills_confidence": 0.95,
+      "project_confidence": 1.0,
+      "certification_confidence": 0.8,
+      "awards_confidence": 1.0,
+      "language_confidence": 0.95
+    }
+  }
+}
